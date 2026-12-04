@@ -8,7 +8,7 @@ from typing import Any
 
 from tenantrag.search import build_fts_query, rrf, score_fusion, validate_fusion
 
-from .rerank import BaseReranker, LexicalCrossReranker, NoOpReranker
+from .rerank import BaseReranker, NoOpReranker
 from .tenant_pool import TenantNode, _unit_vec
 
 

@@ -1,19 +1,26 @@
 # Release checklist
 
-## Version 0.6.0 publication
+## Automated release workflow (`.github/workflows/release.yml`)
 
-The maintainer authorized the v0.6.0 Enterprise Dual-Mode release and GitHub Release publication via `.github/workflows/release-0.6.0.yml` (historical `release-0.3.0.yml` through `release-0.5.1.yml` workflows remain untouched).
+All releases are built, verified, and published through the unified tag-driven workflow [`.github/workflows/release.yml`](../.github/workflows/release.yml) (which consolidates the historical one-time per-version workflows used for v0.3.0 through v0.6.0):
+
+- **Triggers**: pushing a semantic version tag matching `v*` (e.g. `v0.6.1`), or manual `workflow_dispatch` with a `tag` input (`publish: false` runs a dry-run build, checksum, and outside-checkout smoke verification without publishing).
+- **Guards & assets**: verifies `pyproject.toml` version matches the tag, runs the full Python 3.10–3.14 test/eval/demo/smoke matrix and pinned real-model trial, generates the six-asset bundle (`wheel`, `sdist`, `offline-eval.json`, `evidence-verification.txt`, `SOURCE_COMMIT.txt`, `SHA256SUMS`), refuses to overwrite an existing release, and verifies downloaded draft and public assets via `scripts/verify_release_download.py`.
+
+## Version 0.6.0 publication (historical)
+
+The v0.6.0 Enterprise Dual-Mode release was originally published via a version-specific workflow (since consolidated into `.github/workflows/release.yml`):
 
 - Core `dependencies = []` and existing SQLite schemas remain unchanged; classic `smoke_installed.py` and `smoke_v04.py` gates continue to pass across Python 3.10–3.14.
 - Wheel and source distributions additionally bundle compiled `tenantrag/enterprise/static/` React 19 UI assets and stdlib enterprise modules (`ControlPlane`, `TenantPool`, `EnterpriseTenantRAG`), while optional `[enterprise]` runtime packages (`fastapi`, `uvicorn`, `pypdf`, etc.) remain opt-in extras.
 - Follows the six-asset release verification contract (`tenant_rag-0.6.0-py3-none-any.whl`, `tenant_rag-0.6.0.tar.gz`, `offline-eval.json`, `evidence-verification.txt`, `SOURCE_COMMIT.txt`, `SHA256SUMS`): `python scripts/verify_release_download.py DOWNLOAD_DIR FULL_COMMIT_SHA 0.6.0`.
 - See [0.6.0 release notes](RELEASE_0.6.0.md) and [enterprise architecture specification](ENTERPRISE_ARCHITECTURE.zh-CN.md).
 
-## Version 0.5.1 publication
+## Version 0.5.1 publication (historical)
 
 The maintainer authorized this patch's bilingual local trial, CI, merge and GitHub
-Release. The new `release-0.5.1.yml` uses the one-time publication pattern below;
-historical workflows must remain unchanged. Core runtime code is unchanged.
+Release using the historical one-time publication pattern below (since consolidated
+into `.github/workflows/release.yml`). Core runtime code is unchanged.
 
 Before packaging, run `python examples/local_trial/verify_evidence.py` as well as
 `python scripts/verify_evidence.py`. The trial pins the official 0.5.0 wheel for
@@ -34,11 +41,11 @@ publication. Never overwrite an existing or uncertain draft/tag/release.
 See [0.5.1 release notes](RELEASE_0.5.1.md). This authorization does not extend to
 later releases, PyPI or deployment.
 
-## Version 0.5.0 publication
+## Version 0.5.0 publication (historical)
 
-The maintainer explicitly authorized the 0.5.0 merge and GitHub Release. The
-version-specific `release-0.5.0.yml` follows the existing repository publication
-pattern: its change on main runs the full core matrix, then builds at that exact
+The maintainer explicitly authorized the 0.5.0 merge and GitHub Release using the
+historical one-time publication pattern (since consolidated into
+`.github/workflows/release.yml`): its change on main runs the full core matrix, then builds at that exact
 commit. It refuses an existing tag/release, uploads a draft, downloads and checks
 all assets and installation smoke tests, and publishes only after verification.
 This is one-time authorization for 0.5.0, not future releases. No PyPI upload or

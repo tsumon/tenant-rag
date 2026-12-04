@@ -14,7 +14,7 @@ import time
 
 from .embed import Embedder, FakeEmbedder
 from .search import hybrid_search, validate_fusion
-from .store import IsolationError, Store, _pack
+from .store import Store, _pack
 from .chunking import chunk_text
 from .identity import EmbeddingIdentity
 

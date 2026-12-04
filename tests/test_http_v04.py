@@ -17,8 +17,11 @@ class IngestHTTPTest(unittest.TestCase):
         self.thread.start()
 
     def tearDown(self):
-        self.server.shutdown(); self.thread.join(); self.server.server_close()
-        self.server.rag.close(); self.tmp.cleanup()
+        self.server.shutdown()
+        self.thread.join()
+        self.server.server_close()
+        self.server.rag.close()
+        self.tmp.cleanup()
 
     def call(self, path, body=None, method='POST', key='tenant-key-a'):
         req = urllib.request.Request('http://127.0.0.1:%s%s' % (self.server.server_address[1], path),
@@ -34,7 +37,8 @@ class IngestHTTPTest(unittest.TestCase):
     def test_ingest_parent_lifecycle(self):
         payload = {'doc_id':'guide','text':'alpha beta gamma delta','max_chars':10,'overlap':2,'source':'guide.md'}
         code, body = self.call('/v1/ingest', payload)
-        self.assertEqual(code, 200); self.assertGreater(body['chunks'], 1)
+        self.assertEqual(code, 200)
+        self.assertGreater(body['chunks'], 1)
         self.assertTrue(self.call('/v1/ingest', payload)[1]['unchanged'])
         hits = self.call('/v1/search', {'query':'gamma'})[1]['hits']
         self.assertEqual(hits[0]['metadata']['_chunk']['parent_id'], 'guide')

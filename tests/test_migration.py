@@ -34,7 +34,8 @@ class MigrationTest(unittest.TestCase):
         db = os.path.join(tmp, "old.db")
         con = sqlite3.connect(db)
         con.executescript(OLD_SCHEMA)
-        import hashlib, time
+        import hashlib
+        import time
         kh = hashlib.sha256(b"test-key-a").hexdigest()
         con.execute(
             "INSERT INTO tenants VALUES(?,?,?,?)", ("tenant-a", kh, 100, time.time())

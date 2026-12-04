@@ -10,13 +10,13 @@ from typing import Any
 from tenantrag.embed import Embedder, FakeEmbedder, OpenAIEmbedder
 
 from .chat import GroundedChatEngine
-from .control_plane import ControlPlane, validate_tenant_id
+from .control_plane import ControlPlane
 from .errors import ForbiddenError, NotFoundError
 from .jobs import AsyncJobManager
 from .observability import DynamicRateLimiter, MetricsRegistry
 from .parsers import parse_document_bytes
 from .rerank import APIReranker, BaseReranker, LexicalCrossReranker, NoOpReranker
-from .retrieval import enterprise_search, evaluate_acl
+from .retrieval import enterprise_search
 from .tenant_pool import TenantNode, TenantPool
 
 

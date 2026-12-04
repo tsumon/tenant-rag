@@ -11,7 +11,6 @@ from unittest.mock import patch
 
 from eval import run_eval, compare_reports
 from tenantrag import TenantRAG, AuthError
-from tenantrag.embed import FakeEmbedder
 from tenantrag.identity import EmbeddingIdentityError
 from tenantrag.search import score_fusion, rrf, validate_fusion
 from tenantrag.server import make_server
@@ -138,7 +137,10 @@ class ScoreHTTPTest(unittest.TestCase):
         self.thread.start()
 
     def tearDown(self):
-        self.server.shutdown(); self.thread.join(); self.server.server_close(); self.server.rag.close()
+        self.server.shutdown()
+        self.thread.join()
+        self.server.server_close()
+        self.server.rag.close()
 
     def request(self, body, key='test-key-a'):
         req = urllib.request.Request(f'http://127.0.0.1:{self.server.server_address[1]}/v1/search',

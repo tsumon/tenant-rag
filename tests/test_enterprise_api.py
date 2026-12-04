@@ -1,7 +1,6 @@
 """FastAPI endpoint integration tests for the Enterprise Production Gateway."""
 from __future__ import annotations
 
-import json
 import tempfile
 import unittest
 

@@ -9,11 +9,8 @@ import unittest
 import zipfile
 
 from tenantrag.enterprise import (
-    ControlPlane,
     EnterpriseTenantRAG,
     ForbiddenError,
-    LexicalCrossReranker,
-    TenantPool,
     UnauthorizedError,
     parse_document_bytes,
 )

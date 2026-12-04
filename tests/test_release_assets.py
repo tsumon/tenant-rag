@@ -61,7 +61,8 @@ class ReleaseAssetsTests(unittest.TestCase):
             self.verify(self.root, self.sha)
 
     def test_duplicate_missing_and_path_checksums(self):
-        p = self.root/'SHA256SUMS'; original = p.read_text()
+        p = self.root / 'SHA256SUMS'
+        original = p.read_text()
         for content in (original+original.splitlines()[0]+'\n', original.split('\n',1)[1], original.replace('offline-eval.json','../outside')):
             p.write_text(content)
             with self.assertRaises(ValueError):
@@ -75,7 +76,9 @@ class ReleaseAssetsTests(unittest.TestCase):
             self.verify(self.root, self.sha)
 
     def test_checksum_symlink_rejected(self):
-        p=self.root/'SHA256SUMS'; content=p.read_text();p.unlink()
+        p = self.root / 'SHA256SUMS'
+        content = p.read_text()
+        p.unlink()
         target=Path(self.tmp.name).parent/(self.root.name+'-checksums')
         self.addCleanup(lambda: target.unlink(missing_ok=True))
         target.write_text(content)

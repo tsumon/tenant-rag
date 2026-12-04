@@ -1,7 +1,6 @@
 """Deterministic bilingual enterprise demo seed data for Aurora Cloud & Cedar MedTech."""
 from __future__ import annotations
 
-import json
 from typing import Any
 
 

@@ -113,11 +113,13 @@ class CompareReportsTest(unittest.TestCase):
                 'max_seq_length':128,'local_files_only':True,'trust_remote_code':False,'weights_format':'safetensors'}}
         compare_reports.compare_reports(report,deepcopy(report),allow_fusion_change=True)
         for field,value in [('runtime_versions',{'bogus':'x'}),('settings',{'bogus':1}),('revision','b'*64)]:
-            damaged=deepcopy(report);damaged['backend'][field]=value
+            damaged = deepcopy(report)
+            damaged['backend'][field] = value
             with self.subTest(field=field),self.assertRaises(ValueError):
                 compare_reports.compare_reports(damaged,deepcopy(damaged),allow_fusion_change=True)
         for field,value in [('batch_size',True),('max_seq_length',0),('trust_remote_code','false'),('prompt',None)]:
-            damaged=deepcopy(report);damaged['backend']['settings'][field]=value
+            damaged = deepcopy(report)
+            damaged['backend']['settings'][field] = value
             with self.subTest(setting=field),self.assertRaises(ValueError):
                 compare_reports.compare_reports(damaged,deepcopy(damaged),allow_fusion_change=True)
 
@@ -126,7 +128,8 @@ class CompareReportsTest(unittest.TestCase):
                         {'fusion':'score','rrf_k':None,'lexical_weight':None},
                         {'fusion':'score','rrf_k':None,'lexical_weight':True},
                         {'fusion':'score','rrf_k':None,'lexical_weight':10**400}):
-            damaged=deepcopy(self.report);damaged['retrieval'].update(updates)
+            damaged = deepcopy(self.report)
+            damaged['retrieval'].update(updates)
             with self.subTest(updates=updates),self.assertRaises(ValueError):
                 compare_reports.compare_reports(damaged,deepcopy(damaged),allow_fusion_change=True)
 
