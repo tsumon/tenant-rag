@@ -19,6 +19,7 @@
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0">Releases (v0.6.0)</a> ·
+  <a href="docs/RELEASE_0.6.0.md#install-and-verify">Verify the six release assets</a> ·
   <a href="#30-second-enterprise-quickstart">Enterprise Quickstart</a> ·
   <a href="#workbench-tour">Workbench Tour</a> ·
   <a href="#architecture--two-stage-pipeline">Architecture</a> ·

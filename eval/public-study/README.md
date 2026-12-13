@@ -129,3 +129,30 @@ T2Ranking authors state [Apache-2.0](https://github.com/THUIR/T2Ranking/blob/3ab
 C-MTEB's published retrieval adaptation supplies the exact binary qrels used.
 We do not reconstruct or claim the upstream four-level reranking grades.
 Downloading/converting data does not confer model or dataset ownership.
+
+## Paired follow-up: long documents
+
+Use the same verified inputs and local model from the reproduction above.
+This separate runner keeps lexical candidates at the whole-document level in
+both arms. Only the vector representation changes: the original document
+(truncated by the encoder) versus non-overlapping token windows checked against
+the same encoder limit. Each parent gets its best positive chunk score **before**
+the top-50 candidate cutoff and RRF, so repeated chunks cannot occupy multiple
+top-three slots.
+
+```sh
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false \
+python eval/public-study/run_chunk_comparison.py \
+  --golden /tmp/public-data/scifact-test-full/golden.jsonl \
+  --manifest /tmp/public-data/scifact-test-full/manifest.json \
+  --model-path /path/to/verified/model --output /tmp/scifact-parent-ab.json
+```
+
+Repeat with `t2retrieval-dev-hash128`. Compare the two arms within the **same**
+report, not directly against the historical table: the vector stage uses
+an in-memory exact scan and a fixed document-ID tiebreaker. The report includes
+parent Recall@3/MRR@3, paired wins/losses/ties, cached ranking latency, and
+raw vector matrix bytes. The shared SQLite size includes fixture overhead;
+matrix size is not a production on-disk index estimate. Max pooling may favor
+documents with more windows. This is an opt-in evaluation, not a runtime
+change or a claim of improvement.

@@ -19,6 +19,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0">GitHub Releases (v0.6.0)</a> ·
+  <a href="docs/RELEASE_0.6.0.md#install-and-verify">校验 6 个发布附件</a> ·
   <a href="#30-秒启动企业工作台">企业版快速上手</a> ·
   <a href="#控制台界面预览">控制台预览</a> ·
   <a href="#架构与两阶段检索流水线">架构设计</a> ·
