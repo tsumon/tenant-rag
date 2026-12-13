@@ -101,6 +101,7 @@ Data acquisition is an explicit network step, not part of inference:
 
 ```sh
 python eval/public-study/download_public_data.py --output /tmp/public-data
+cp eval/public-study/SELECTION_PLAN.json /tmp/public-data/SELECTION_PLAN.json
 python eval/public-study/convert_public_data.py --root /tmp/public-data
 python eval/public-study/verify_public_data.py --root /tmp/public-data
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false \
@@ -156,3 +157,27 @@ raw vector matrix bytes. The shared SQLite size includes fixture overhead;
 matrix size is not a production on-disk index estimate. Max pooling may favor
 documents with more windows. This is an opt-in evaluation, not a runtime
 change or a claim of improvement.
+
+### Paired results (2026-12-13)
+
+The fixed multilingual MiniLM snapshot was run locally (SHA-256 fingerprint
+`4875b2d1369155179be661a5f5787977ae90b23077d9b3fed5f1d798e9b2edc5`). Source checksums, the selection rule, and the qrels were
+verified again for both corpora; no labels changed. Whole document → bounded
+chunks:
+
+| Corpus (queries) | Recall@3 | Recall wins/losses/ties | MRR@3 | MRR wins/losses/ties |
+|---|---:|---:|---:|---:|
+| SciFact (300) | 0.6202 → 0.6492 | 22/14/264 | 0.5444 → 0.5811 | 37/26/237 |
+| T2Retrieval subset (128) | 0.5029 → 0.4810 | 11/19/98 | 0.8737 → 0.8490 | 4/12/112 |
+
+| Corpus | Dense rows | Raw vector matrix MiB | Vector + fusion p50 ms | Vector + fusion p95 ms |
+|---|---:|---:|---:|---:|
+| SciFact | 5,183 → 17,957 | 7.59 → 26.30 | 3.72 → 6.46 | 10.46 → 10.82 |
+| T2Retrieval subset | 2,681 → 14,379 | 3.93 → 21.06 | 1.23 → 6.31 | 2.47 → 12.27 |
+
+Observed timings use four CPU threads in a single environment and exclude
+query embedding and the shared lexical lookup. The whole-document arms
+reproduce the [original RRF scores](#results-at-k3) to the displayed precision.
+SciFact's earlier FTS-only Recall@3 (0.6717) remains above the chunked RRF
+result. This comparison does not justify a default change; chunking stays
+opt-in for evaluation.
