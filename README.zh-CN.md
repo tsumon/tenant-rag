@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="tenant-rag v0.6.0：零依赖嵌入式内核 + 企业级物理隔离多租户 RAG 平台">
+  <img src="./assets/readme/hero.svg" width="100%" alt="tenant-rag v0.6.1：零依赖嵌入式内核 + 企业级物理隔离多租户 RAG 平台">
 </p>
 
 <p align="center">
   <a href="https://github.com/tsumon/tenant-rag/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tsumon/tenant-rag/ci.yml?branch=main&label=CI" alt="CI"></a>
-  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0"><img src="https://img.shields.io/badge/version-0.6.0-2563EB" alt="Version 0.6.0"></a>
+  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.1"><img src="https://img.shields.io/badge/version-0.6.1-2563EB" alt="Version 0.6.1"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/核心运行时依赖-0-10B981" alt="核心运行时依赖: 0">
   <img src="https://img.shields.io/badge/隔离模型-逻辑隔离_%2B_物理分库_WAL-0EA5E9" alt="隔离模型">
@@ -18,8 +18,8 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0">GitHub Releases (v0.6.0)</a> ·
-  <a href="docs/RELEASE_0.6.0.md#install-and-verify">校验 6 个发布附件</a> ·
+  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.1">GitHub Releases (v0.6.1)</a> ·
+  <a href="docs/RELEASE_0.6.1.md#install-and-verify">校验 6 个发布附件</a> ·
   <a href="#30-秒启动企业工作台">企业版快速上手</a> ·
   <a href="#控制台界面预览">控制台预览</a> ·
   <a href="#架构与两阶段检索流水线">架构设计</a> ·
@@ -43,7 +43,7 @@
 需要 Python 3.10+，且 SQLite 支持 FTS5 trigram。不用安装依赖、申请 API Key 或启动服务。
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/tsumon/tenant-rag.git
+git clone --depth 1 --branch v0.6.1 https://github.com/tsumon/tenant-rag.git
 cd tenant-rag
 python3 demo/run_demo.py
 ```

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="tenant-rag v0.6.0: Zero-dependency SQLite core and physical-isolation enterprise RAG platform">
+  <img src="./assets/readme/hero.svg" width="100%" alt="tenant-rag v0.6.1: Zero-dependency SQLite core and physical-isolation enterprise RAG platform">
 </p>
 
 <p align="center">
   <a href="https://github.com/tsumon/tenant-rag/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tsumon/tenant-rag/ci.yml?branch=main&label=CI" alt="CI"></a>
-  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0"><img src="https://img.shields.io/badge/version-0.6.0-2563EB" alt="Version 0.6.0"></a>
+  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.1"><img src="https://img.shields.io/badge/version-0.6.1-2563EB" alt="Version 0.6.1"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/core_runtime_deps-0-10B981" alt="Core Runtime Deps: 0">
   <img src="https://img.shields.io/badge/isolation-logical_%26_physical_WAL-0EA5E9" alt="Isolation: Logical & Physical WAL">
@@ -18,8 +18,8 @@
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.0">Releases (v0.6.0)</a> ·
-  <a href="docs/RELEASE_0.6.0.md#install-and-verify">Verify the six release assets</a> ·
+  <a href="https://github.com/tsumon/tenant-rag/releases/tag/v0.6.1">Releases (v0.6.1)</a> ·
+  <a href="docs/RELEASE_0.6.1.md#install-and-verify">Verify the six release assets</a> ·
   <a href="#30-second-enterprise-quickstart">Enterprise Quickstart</a> ·
   <a href="#workbench-tour">Workbench Tour</a> ·
   <a href="#architecture--two-stage-pipeline">Architecture</a> ·
@@ -43,7 +43,7 @@ Ask both tenants “How much is Tencent Video?” In this synthetic dataset, the
 Run the demo on Python 3.10+ with SQLite FTS5 trigram support. No package installation, API key, or server is needed.
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/tsumon/tenant-rag.git
+git clone --depth 1 --branch v0.6.1 https://github.com/tsumon/tenant-rag.git
 cd tenant-rag
 python3 demo/run_demo.py
 ```

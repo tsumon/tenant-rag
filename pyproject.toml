@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tenant-rag"
-version = "0.6.0"
+version = "0.6.1"
 description = "SQLite-backed tenant-scoped hybrid retrieval for small AI apps and enterprise multi-tenant RAG deployments"
 readme = "README.md"
 requires-python = ">=3.10"

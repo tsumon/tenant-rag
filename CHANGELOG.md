@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 (2026-12-13)
+
+- Clarify the six-asset release verification and installation path.
+- Add a reproducible, offline whole-document vs. parent-level chunking comparison on 428 public test questions. SciFact Recall@3 improved from 0.6202 to 0.6492; the reduced Chinese T2Retrieval evaluation declined from 0.5029 to 0.4810.
+- Keep default retrieval, APIs, database schema and dependencies unchanged.
+
 ## 0.6.0 (2026-11-18)
 
 - **Enterprise Dual-Mode Architecture**: Run `pip install -e ".[enterprise]"` and `tenant-rag-enterprise` to launch a FastAPI production server with physical per-tenant SQLite WAL isolation (`TenantPool`), read-only concurrency pools, and `VectorCache`, while keeping the core `tenantrag` SDK 100% zero-dependency and backward compatible.
